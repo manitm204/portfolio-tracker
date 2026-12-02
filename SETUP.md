@@ -2,7 +2,7 @@
 
 ## Sleeves
 
-The portfolio is four equally funded sleeves of 4–6 stocks, each bought in equal dollars at the
+The portfolio is four sleeves of 4–6 stocks, each funded with $1,000 and bought in equal dollars at the
 official open of its purchase date. They live in `data/accounts.csv` and
 `data/sleeve_holdings.csv`:
 
@@ -10,7 +10,7 @@ official open of its purchase date. They live in `data/accounts.csv` and
 | --- | --- | --- |
 | `SLEEVE_1` | Oct 1, 2026 | INVH, PM, BAC, UNH, GOOGL, VLO |
 | `SLEEVE_2` | Nov 2, 2026 | ADSK, MAS, BG, WFC, TSCO |
-| `SLEEVE_3` | planned December 2026 | empty |
+| `SLEEVE_3` | Dec 1, 2026 | TSN, MCK, PWR, LUV, CTSH |
 | `SLEEVE_4` | planned January 2027 | empty |
 
 **Funding a sleeve:** open it in the app, enter its stocks and purchase date, and press Fund. This

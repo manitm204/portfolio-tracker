@@ -67,10 +67,11 @@ def test_seed_book_loads_all_sleeves(seeded):
     db = seeded
     sleeves = db.execute(select(Account).order_by(Account.sleeve_number)).scalars().all()
     assert [a.id for a in sleeves] == ["SLEEVE_1", "SLEEVE_2", "SLEEVE_3", "SLEEVE_4"]
-    assert len({a.starting_cash for a in sleeves}) == 1  # equal money per sleeve
+    assert {a.starting_cash for a in sleeves} == {1000.0}  # $1,000 per sleeve
     assert sleeves[0].start_date == dt.date(2026, 10, 1)
     assert sleeves[1].start_date == dt.date(2026, 11, 2)
-    assert sleeves[2].start_date is None and sleeves[3].start_date is None
+    assert sleeves[2].start_date == dt.date(2026, 12, 1)
+    assert sleeves[3].start_date is None
     counts = [
         len(
             db.execute(select(ModelTarget).where(ModelTarget.account_id == a.id))
@@ -79,7 +80,7 @@ def test_seed_book_loads_all_sleeves(seeded):
         )
         for a in sleeves
     ]
-    assert counts == [6, 5, 0, 0]
+    assert counts == [6, 5, 5, 0]
 
 
 def test_sleeve_hydration_reconciles_to_capital(seeded):
@@ -112,10 +113,10 @@ def test_reloading_seed_keeps_a_sleeve_funded_in_the_app(seeded):
     from app.models import Account
 
     db = seeded
-    db.get(Account, "SLEEVE_3").start_date = dt.date(2026, 12, 1)
+    db.get(Account, "SLEEVE_4").start_date = dt.date(2027, 1, 4)
     db.commit()
     load_seed_book(db)
-    assert db.get(Account, "SLEEVE_3").start_date == dt.date(2026, 12, 1)
+    assert db.get(Account, "SLEEVE_4").start_date == dt.date(2027, 1, 4)
 
 
 def test_hydration_is_idempotent(seeded):
